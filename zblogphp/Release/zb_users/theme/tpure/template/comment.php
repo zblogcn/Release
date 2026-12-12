@@ -1,8 +1,8 @@
 <div class="cmtsitem">
-    {if $comment.Author.HomePage}<a href="{$comment.Author.HomePage}" rel="nofollow" class="avatar"><img src="{$user.Avatar}" alt="{$comment.Author.StaticName}"></a>{else}<span class="avatar"><img src="{$user.Avatar}" alt="{$comment.Author.StaticName}"></span>{/if}
+    {if $comment.Author.HomePage}<a href="{$comment.Author.HomePage}" rel="nofollow" class="avatar"><img src="{tpure_MemberAvatar($comment.Author)}" alt="{$comment.Author.StaticName}" /></a>{else}<span class="avatar"><img src="{tpure_MemberAvatar($comment.Author)}" alt="{$comment.Author.StaticName}" /></span>{/if}
     <div class="cmtscon">
         <div class="cmtshead">
-            <div class="cmtsname">{if $comment.Author.HomePage}<a href="{$comment.Author.HomePage}" rel="nofollow" target="_blank">{$comment.Author.StaticName}</a>{else}{$comment.Author.StaticName}{/if}</div>
+            <div class="cmtsname">{if $comment.Author.HomePage}<a href="{$comment.Author.HomePage}" rel="nofollow" target="_blank">{$comment.Author.StaticName}</a>{else}{$comment.Author.StaticName}{/if} {if $zbp->Config('tpure')->PostCMTIPON == '1'}<em>IP:{tpure_IP($comment.IP)}</em>{/if}</div>
             <div class="cmtsdate">{tpure_TimeAgo($comment->Time())}</div>
         </div>
         <div class="cmtsbody" data-commentid="{$comment.ID}"><p>{$comment.Content}</p></div>

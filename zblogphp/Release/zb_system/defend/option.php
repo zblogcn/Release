@@ -4,18 +4,18 @@
  * Z-Blog with PHP.
  *
  * @author Z-BlogPHP Team
+ *
  * @version 2.0 2013-06-14
  */
 
-/**
+/*
  * 返回配置.
  *
  * @param
  *
  * @return array
  */
-return array(
-
+return [
     // '---------------------------------关闭网站-----------------------------------
     'ZC_CLOSE_WHOLE_SITE' => false,
     'ZC_CLOSE_SITE'       => false,
@@ -68,7 +68,6 @@ return array(
     // '固定域名,默认为false
     'ZC_PERMANENT_DOMAIN_ENABLE'     => false,
 
-    //
     'ZC_DEBUG_MODE'         => false,
     'ZC_DEBUG_MODE_STRICT'  => false,
     'ZC_DEBUG_MODE_WARNING' => true,
@@ -116,7 +115,7 @@ return array(
     // '后台管理
     'ZC_MANAGE_COUNT' => 50,
     'ZC_MANAGE_ORDER' => 'log_PostTime',
-    
+
     // 登录相关
     'ZC_LOGIN_CSRFCHECK_ENABLE' => true,
     'ZC_LOGIN_VERIFY_ENABLE'    => true,
@@ -129,7 +128,7 @@ return array(
     'ZC_EMOTICONS_FILESIZE' => '16',
 
     // '上传相关
-    'ZC_UPLOAD_FILETYPE' => 'jpg|gif|png|jpeg|bmp|webp|psd|wmf|ico|rpm|deb|tar|gz|xz|sit|7z|bz2|zip|rar|xml|xsl|svg|svgz|rtf|doc|docx|ppt|pptx|xls|xlsx|wps|chm|txt|md|pdf|mp3|flac|ape|mp4|mkv|avi|mpg|rm|ra|rmvb|mov|wmv|wma|torrent|apk|json|zba|gzba',
+    'ZC_UPLOAD_FILETYPE' => 'jpg|gif|png|jpeg|bmp|webp|psd|wmf|ico|rpm|deb|tar|gz|xz|sit|7z|bz2|zip|rar|rtf|doc|docx|ppt|pptx|xls|xlsx|wps|chm|txt|md|pdf|mp3|flac|ape|mp4|mkv|avi|mpg|rm|ra|rmvb|mov|wmv|wma|torrent|apk|json|zba|gzba',
     'ZC_UPLOAD_FILESIZE' => 2,
     'ZC_UPLOAD_DIR_YEARMONTHDAY' => false,
 
@@ -241,4 +240,4 @@ return array(
     'ZC_API_THROTTLE_ENABLE'            => false,
     'ZC_API_THROTTLE_MAX_REQS_PER_MIN'  => 60,
     'ZC_API_DISPLAY_COUNT'              => 10,
-);
+];

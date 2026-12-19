@@ -65,6 +65,18 @@
             "name": "1.7.5 Optimus",
             "php": 5.2,
             "channel": "normal,beta,alpha"
+        },
+        {
+            "version": 174555,
+            "name": "1.7.5 Optimus",
+            "php": 5.2,
+            "channel": "alpha",
+            "published_at": "2026-10-26T00:00:00Z",
+            "rollout": {
+                "release_id": "1.7.4",
+                "interval_days": 3,
+                "cohort_count": 10
+            }
         }
     ]
 }

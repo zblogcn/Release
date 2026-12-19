@@ -62,6 +62,12 @@ foreach ($json->builds as $key => $value) {
       $target->build = $value->version;
       $target->name = $value->name;
       $target->php = $value->php;
+      if (isset($value->published_at)) {
+          $target->published_at = $value->published_at;
+      }
+      if (isset($value->rollout)) {
+          $target->rollout = $value->rollout;
+      }
   }
 }
 $result->source = $source;

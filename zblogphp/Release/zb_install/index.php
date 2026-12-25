@@ -101,18 +101,27 @@ if ($a) {
 <body clas="install">
   <div class="setup">
     <?php
+    if (0 == $zblogstep) {
+        Setup0();
+        echo '</div></body></html>';
+        exit;
+    }
     $s = $_SERVER['QUERY_STRING'] ?? '';
-    $array = [];
-    parse_str($s, $array);
-    unset($array['step']);
+$array = [];
+parse_str($s, $array);
+unset($array['step']);
+$s = '';
+foreach ($array as $key => $value) {
+  $key = FilterCorrectName((string)$key);
+  if ($key === '') {
+    continue;
+  }
+  $s .= '&amp;' . htmlspecialchars($key, ENT_QUOTES) . '=' . urlencode($value);
+}
+if ($zblogstep >= 3) {
     $s = '';
-    foreach ($array as $key => $value) {
-        $s .= '&amp;' . $key . '=' . urlencode($value);
-    }
-    if ($zblogstep >= 3) {
-        $s = '';
-    }
-    ?>
+}
+?>
     <form method="post" action="./index.php?step=<?php echo($zblogstep + 1) . $s; ?>">
       <input type="hidden" name="zbloglang" id="zbloglang" value="<?php echo $zbloglang; ?>" />
 <?php
@@ -219,6 +228,8 @@ switch ($zblogstep) {
         alert("<?php echo $zbp->lang['error']['73']; ?>");
         return false;
       };
+
+      $(".dbdetail:hidden input").prop("disabled", true);
 
     }
 
@@ -547,11 +558,11 @@ function Setup3()
 
     $hasPostgresql = false;
 
-    $hasMysql = (bool) ((bool) ($CheckResult['mysql'][0]) || (bool) ($CheckResult['mysqli'][0]) || (bool) ($CheckResult['pdo_mysql'][0]));
+    $hasMysql = (bool) ((bool) $CheckResult['mysql'][0] || (bool) $CheckResult['mysqli'][0] || (bool) $CheckResult['pdo_mysql'][0]);
 
-    $hasSqlite = (bool) ((bool) ($CheckResult['sqlite3'][0]) || (bool) ($CheckResult['sqlite'][0]) || (bool) ($CheckResult['pdo_sqlite'][0]));
+    $hasSqlite = (bool) ((bool) $CheckResult['sqlite3'][0] || (bool) $CheckResult['sqlite'][0] || (bool) $CheckResult['pdo_sqlite'][0]);
 
-    $hasPostgresql = (bool) ((bool) ($CheckResult['pgsql'][0]) || (bool) ($CheckResult['pdo_pgsql'][0]));
+    $hasPostgresql = (bool) ((bool) $CheckResult['pgsql'][0] || (bool) $CheckResult['pdo_pgsql'][0]);
 
     $option2 = [];
     $option2['blogtitle'] = GetVars('blogtitle', 'GET');
@@ -896,13 +907,13 @@ function Setup3()
         }
         $all_themes[$value] = $css_file;
     }
-    //add four themes
-    //$themes2 = array(
+    // add four themes
+    // $themes2 = array(
     //    'tpure'     => 'style',
     //    'Zit'       => 'style',
     //    'default'   => 'default',
     //    'WhitePage' => 'default',
-    //);
+    // );
     if (0 == count($all_themes)) {
         $all_themes = ['default' => 'default'];
     }
@@ -956,8 +967,8 @@ function Setup3()
     <?php
 }
 
-//###############################################################################################################
-//4
+// ###############################################################################################################
+// 4
 function Setup4()
 {
     global $zbp;
@@ -1020,11 +1031,11 @@ function CheckServer()
     global $CheckResult;
 
     $CheckResult = [
-        //服务器
+        // 服务器
         'server'  => [GetVars('SERVER_SOFTWARE', 'SERVER'), BINGO],
         'phpver'  => [PHP_VERSION, ''],
         'zbppath' => [$zbp->path, BINGO],
-        //组件
+        // 组件
         'pcre'       => ['', ''],
         'gd2'        => ['', ''],
         'mysql'      => ['', ''],
@@ -1037,7 +1048,7 @@ function CheckServer()
         'pdo_pgsql'  => ['', ''],
         'mbstring'   => ['', ''],
         'openssl'    => ['', ''],
-        //权限
+        // 权限
         'zb_users'     => ['', ''],
         'cache'        => ['', ''],
         'data'         => ['', ''],
@@ -1046,7 +1057,7 @@ function CheckServer()
         'plugin'       => ['', ''],
         'upload'       => ['', ''],
         'c_option.php' => ['', ''],
-        //函数
+        // 函数
         'curl'            => [$zbp->lang['zb_install']['connect_appcenter'], ''],
         'allow_url_fopen' => [$zbp->lang['zb_install']['connect_appcenter'], ''],
         'gethostbyname'   => [$zbp->lang['zb_install']['whois_dns'], ''],
@@ -1058,7 +1069,7 @@ function CheckServer()
         $CheckResult['phpver'][1] = ERROR;
     }
 
-    //针对PCRE老版本报错
+    // 针对PCRE老版本报错
     $pv = explode(' ', PCRE_VERSION);
     $CheckResult['pcre'][0] = PCRE_VERSION;
     if (version_compare($pv[0], '6.6') <= 0) {
@@ -1086,15 +1097,15 @@ function CheckServer()
     }
     if (class_exists('PDO', false)) {
         if (extension_loaded('pdo_mysql')) {
-            //$pdo = new PDO( 'mysql:');
-            $v = ' '; //strtok($pdo->getAttribute(PDO::ATTR_CLIENT_VERSION),'$');
+            // $pdo = new PDO( 'mysql:');
+            $v = ' '; // strtok($pdo->getAttribute(PDO::ATTR_CLIENT_VERSION),'$');
             $pdo = null;
             $CheckResult['pdo_mysql'][0] = $v;
             $CheckResult['pdo_mysql'][1] = $CheckResult['pdo_mysql'][0] ? BINGO : ERROR;
         }
 
         if (extension_loaded('pdo_sqlite')) {
-            //$pdo = new PDO('sqlite::memory:');
+            // $pdo = new PDO('sqlite::memory:');
             $a = PDO::getAvailableDrivers();
             $v = '';
             if (in_array('sqlite', $a)) {
@@ -1140,7 +1151,7 @@ function CheckServer()
     getRightsAndExport('zb_users/', 'theme');
     getRightsAndExport('zb_users/', 'plugin');
     getRightsAndExport('zb_users/', 'upload');
-    //getRightsAndExport('zb_users/','c_option.php');
+    // getRightsAndExport('zb_users/','c_option.php');
 
     $CheckResult['network'][0] = $zbp->lang['zb_install']['environment_network_description'];
     $CheckResult['simplexml_load_string'][0] = $zbp->lang['zb_install']['environment_xml_description'];
@@ -1149,7 +1160,7 @@ function CheckServer()
     $CheckResult['mb_strlen'][0] = $zbp->lang['zb_install']['environment_mb_description'];
 
     $networkTest = Network::create();
-    $CheckResult['network'][1] = (false == $networkTest) ? ERROR : BINGO;
+    $CheckResult['network'][1] = (false == $networkTest) ? Error : BINGO;
     $CheckResult['simplexml_load_string'][1] = function_exists('simplexml_load_string') ? BINGO : ERROR;
     $CheckResult['json_decode'][1] = function_exists('json_decode') ? BINGO : ERROR;
     $CheckResult['iconv'][1] = function_exists('iconv') ? BINGO : ERROR;
@@ -1469,7 +1480,7 @@ function SaveConfig()
     if (false == file_exists($zbp->path . 'zb_users/c_option.php')) {
         echo $zbp->lang['zb_install']['not_create_option_file'] . '<br/>';
 
-        $s = '<pre>&lt;' . '?' . "php\r\n";
+        $s = '<pre>&lt;?' . "php\r\n";
         $s .= 'return ';
         $option = [];
         $reserve_keys = explode('|', ZBlogPHP::OPTION_RESERVE_KEYS);
